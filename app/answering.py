@@ -143,37 +143,51 @@ def answer_question(question: str) -> dict:
                 ),
                 [travel, approval],
             )
-
     # 3. Annual leave carryover.
     if any(word in q for word in ["carry over", "carryover", "unused leave"]):
-        evidence = find_evidence(
+        limit = find_evidence(
             "01_annual_leave_policy",
-            ["5 unused days", "31 March"],
+            ["5 unused days"],
+        )
+        deadline = find_evidence(
+            "01_annual_leave_policy",
+            ["31 March"],
+        )
+        exception = find_evidence(
+            "01_annual_leave_policy",
+            ["Head of People approves an exception in writing"],
         )
 
-        if evidence:
+        if limit and deadline and exception:
             return answered(
                 question,
                 (
                     "You can carry over up to 5 unused annual leave days "
-                    "into the next calendar year. You must use them by "
-                    "31 March; otherwise, they are lost. Days above the "
-                    "5-day limit are also lost unless the Head of People "
-                    "grants a written exception."
+                    "into the next calendar year. Carried-over days must "
+                    "be used by 31 March; otherwise, they are lost. "
+                    "Days above the 5-day limit are lost unless the "
+                    "Head of People approves an exception in writing."
                 ),
-                [evidence],
+                [limit, deadline, exception],
             )
-
-    # 4. Annual leave entitlement.
+         # 4. Annual leave entitlement.
     if "annual leave" in q and any(
         word in q for word in ["how many", "days", "entitlement"]
     ):
-        evidence = find_evidence(
+        full_time = find_evidence(
             "01_annual_leave_policy",
-            ["20 working days", "25 working days"],
+            ["20 working days"],
+        )
+        long_service = find_evidence(
+            "01_annual_leave_policy",
+            ["25 working days"],
+        )
+        part_time = find_evidence(
+            "01_annual_leave_policy",
+            ["proportion to their contracted hours"],
         )
 
-        if evidence:
+        if full_time and long_service and part_time:
             return answered(
                 question,
                 (
@@ -181,9 +195,10 @@ def answer_question(question: str) -> dict:
                     "annual leave per calendar year after completing "
                     "probation. Employees with more than 5 years of "
                     "continuous service receive 25 working days. "
-                    "Part-time entitlement is proportional to contracted hours."
+                    "Part-time employees receive leave in proportion "
+                    "to their contracted hours."
                 ),
-                [evidence],
+                [full_time, long_service, part_time],
             )
 
     # 5. Sick leave medical certificate.
