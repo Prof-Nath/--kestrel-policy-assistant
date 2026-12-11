@@ -47,9 +47,8 @@ kestrel-policy-assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd kestrel-policy-assistant
-```
+git clone https://github.com/Prof-Nath/--kestrel-policy-assistant.git kestrel-policy-assistant
+cd kestrel-policy-assistant```
 
 ### 2. Create a virtual environment
 
